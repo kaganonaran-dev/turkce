@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kontech-turkce"
+version = "0.1.0"
+description = "Türkçe metin, sayıyı yazıya çevirme ve TCKN/VKN/IBAN/telefon doğrulama araçları. Sıfır bağımlılık."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [{ name = "K-On Tech Group" }]
+keywords = ["turkce", "turkish", "tckn", "vkn", "iban", "slug", "number-to-words", "i18n"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Natural Language :: Turkish",
+  "Operating System :: OS Independent",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/kaganonaran-dev/turkce"
+Issues = "https://github.com/kaganonaran-dev/turkce/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/turkce"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

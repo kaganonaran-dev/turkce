@@ -1,0 +1,60 @@
+{
+  "name": "@k-ontech/turkce",
+  "version": "0.1.0",
+  "description": "Türkçe metin, sayıyı yazıya çevirme ve TCKN/VKN/IBAN/telefon doğrulama araçları. Sıfır bağımlılık.",
+  "keywords": [
+    "turkce",
+    "turkish",
+    "tckn",
+    "vkn",
+    "iban",
+    "slug",
+    "slugify",
+    "sayi-yazi",
+    "number-to-words",
+    "locale",
+    "i18n"
+  ],
+  "license": "MIT",
+  "author": "K-On Tech Group (https://k-ontech.com)",
+  "homepage": "https://github.com/kaganonaran-dev/turkce#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kaganonaran-dev/turkce.git",
+    "directory": "js"
+  },
+  "bugs": "https://github.com/kaganonaran-dev/turkce/issues",
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json && tsc -p tsconfig.cjs.json && echo '{\"type\":\"commonjs\"}' > dist/cjs/package.json",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  }
+}
